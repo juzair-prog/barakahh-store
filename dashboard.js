@@ -25,9 +25,19 @@ const logoutButton = document.getElementById("logout");
 let currentUser = null;
 let allOrders = [];
 
+const ADMIN_EMAIL = "kmuhammedjuzair@gmail.com";
+
 onAuthStateChanged(auth, (user) => {
   if (!user) {
     window.location.href = "admin.html";
+    return;
+  }
+
+  if (user.email !== ADMIN_EMAIL) {
+    status.textContent =
+      "This is a customer account. Customer login is available on the storefront.";
+    ordersList.innerHTML =
+      `<p class="muted">Admin access is restricted to the store owner.</p>`;
     return;
   }
 

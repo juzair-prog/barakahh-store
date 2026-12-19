@@ -8,8 +8,58 @@ service cloud.firestore {
         && request.auth.token.email == "kmuhammedjuzair@gmail.com";
     }
 
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCustomerOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidCustomerOrder() {
+      let order = request.resource.data;
+      return isSignedIn()
+        && order.customerUid == request.auth.uid
+        && order.customerEmail == request.auth.token.email
+        && order.source == "website"
+        && order.status == "Confirmed"
+        && order.payment in ["COD", "UPI"]
+        && order.customer is string
+        && order.customer.size() > 0
+        && order.customer.size() <= 80
+        && order.phone is string
+        && order.phone.size() >= 10
+        && order.phone.size() <= 20
+        && order.address is string
+        && order.address.size() > 0
+        && order.address.size() <= 500
+        && order.product is string
+        && order.product.size() > 0
+        && order.quantity is int
+        && order.quantity > 0
+        && order.quantity <= 100
+        && order.amount is number
+        && order.amount >= 0
+        && order.items is list
+        && order.items.size() > 0
+        && order.items.size() <= 20
+        && order.trackingId == "";
+    }
+
+    match /customers/{uid} {
+      allow read, write: if isAdmin() || isCustomerOwner(uid);
+    }
+
     match /orders/{orderId} {
-      allow read, write: if isAdmin();
+      // Customers can read only their own website orders.
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+
+      // Customers can create an order only for their own account.
+      // The admin should still verify stock and amount before dispatch.
+      allow create: if isAdmin() || isValidCustomerOrder();
+
+      allow update, delete: if isAdmin();
     }
 
     match /products/{productId} {
