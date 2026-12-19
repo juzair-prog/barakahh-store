@@ -3,7 +3,7 @@
 Firebase project: `barakahh-store`
 
 Included:
-- Storefront starter
+- Storefront that loads non-hidden products from Firestore, with a featured-product fallback
 - Firebase Email/Password admin login
 - Admin dashboard starter
 - Firebase Web configuration

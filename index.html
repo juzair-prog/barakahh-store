@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Barakahh — premium printed T-shirts. Wear your belief.">
   <title>Barakahh — Store</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,22 +12,27 @@
     <strong>BARAKAHH</strong>
     <a href="admin.html">Admin</a>
   </header>
-  <main class="hero">
-    <p class="eyebrow">PRINTED T-SHIRTS</p>
-    <h1>Wear Your Belief.</h1>
-    <p class="muted">Premium printed T-shirts. Worldwide delivery.</p>
-    <a class="button" href="#product">Shop now · ₹499</a>
+
+  <main class="storefront">
+    <section class="hero">
+      <p class="eyebrow">PRINTED T-SHIRTS</p>
+      <h1>Wear Your Belief.</h1>
+      <p class="muted">Premium printed T-shirts. Worldwide delivery.</p>
+      <a class="button" href="#products">Shop now</a>
+    </section>
+
+    <section id="products" aria-labelledby="productsHeading">
+      <p class="eyebrow">STORE</p>
+      <h2 id="productsHeading">Products</h2>
+      <p id="storeStatus" class="muted" role="status">Loading products…</p>
+      <div id="productGrid" class="store-grid"></div>
+      <noscript>
+        <p class="muted">Enable JavaScript to see the latest products.</p>
+      </noscript>
+    </section>
   </main>
-  <section id="product" class="card">
-    <div class="product-image">BARAKAHH</div>
-    <div>
-      <p class="eyebrow">T-SHIRT</p>
-      <h2>Barakahh Printed T-Shirt</h2>
-      <p class="price">₹499</p>
-      <p class="muted">Black / White · Multiple sizes</p>
-      <button class="button" id="checkoutBtn">Continue to checkout</button>
-    </div>
-  </section>
-  <footer>© Barakahh</footer>
+
+  <footer class="store-footer">© Barakahh</footer>
+  <script type="module" src="./storefront.js"></script>
 </body>
 </html>
