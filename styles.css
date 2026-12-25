@@ -260,6 +260,7 @@ a.button {
 }
 
 /* Customer login, cart and checkout */
+[hidden] { display: none !important; }
 body.panel-open { overflow: hidden; }
 .nav-actions {
   display: flex; align-items: center; justify-content: flex-end;
