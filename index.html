@@ -8,9 +8,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="nav">
+  <header class="nav store-nav">
     <strong>BARAKAHH</strong>
-    <a href="admin.html">Admin</a>
+    <nav class="nav-actions" aria-label="Store actions">
+      <button id="accountButton" type="button">Customer Login</button>
+      <button id="cartButton" type="button">Cart (0)</button>
+      <a class="nav-admin-link" href="admin.html">Admin</a>
+    </nav>
   </header>
 
   <main class="storefront">
@@ -18,7 +22,7 @@
       <p class="eyebrow">PRINTED T-SHIRTS</p>
       <h1>Wear Your Belief.</h1>
       <p class="muted">Premium printed T-shirts. Worldwide delivery.</p>
-      <a class="button" href="#products">Shop now</a>
+      <a class="button shop-now-button" href="#products">Shop Now</a>
     </section>
 
     <section id="products" aria-labelledby="productsHeading">
@@ -33,6 +37,97 @@
   </main>
 
   <footer class="store-footer">© Barakahh</footer>
+
+  <button id="stickyCheckout" class="sticky-checkout" type="button" hidden>
+    Checkout
+  </button>
+
+  <div id="authPanel" class="panel-backdrop" hidden>
+    <section class="panel-card" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+      <button class="panel-close" type="button" data-close-panel="authPanel" aria-label="Close login">×</button>
+      <p class="eyebrow">BARAKAHH ACCOUNT</p>
+      <h2 id="authHeading">Customer Login</h2>
+      <p class="muted">Login to checkout and see your orders.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Customer account">
+        <button id="loginTab" type="button" class="auth-tab active">Login</button>
+        <button id="signupTab" type="button" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="authForm" class="store-form">
+        <label id="authNameField" hidden>
+          Full name
+          <input id="authName" autocomplete="name" maxlength="80">
+        </label>
+        <label>
+          Email
+          <input id="authEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          Password
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <button id="authSubmit" class="button" type="submit">Login</button>
+        <button id="forgotPassword" class="text-button" type="button">Forgot password?</button>
+        <p id="authMessage" class="muted" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <div id="accountPanel" class="panel-backdrop" hidden>
+    <section class="panel-card" role="dialog" aria-modal="true" aria-labelledby="accountHeading">
+      <button class="panel-close" type="button" data-close-panel="accountPanel" aria-label="Close account">×</button>
+      <p class="eyebrow">MY ACCOUNT</p>
+      <h2 id="accountHeading">Customer Account</h2>
+      <p id="accountDetails" class="muted"></p>
+      <h3>My Orders</h3>
+      <div id="myOrders" class="my-orders">
+        <p class="muted">Loading orders…</p>
+      </div>
+      <button id="signOutButton" type="button">Sign Out</button>
+    </section>
+  </div>
+
+  <div id="cartPanel" class="panel-backdrop" hidden>
+    <section class="panel-card cart-card" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+      <button class="panel-close" type="button" data-close-panel="cartPanel" aria-label="Close cart">×</button>
+      <p class="eyebrow">YOUR CART</p>
+      <h2 id="cartHeading">Cart & Checkout</h2>
+
+      <div id="cartItems" class="cart-items"></div>
+      <p id="cartEmpty" class="muted">Your cart is empty.</p>
+      <p class="cart-total">Total: <strong id="cartTotal">₹0</strong></p>
+
+      <form id="checkoutForm" class="store-form checkout-form">
+        <h3>Delivery Details</h3>
+        <label>
+          Full name
+          <input id="checkoutName" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>
+          Phone / WhatsApp
+          <input id="checkoutPhone" type="tel" autocomplete="tel" maxlength="20" required>
+        </label>
+        <label>
+          Full delivery address
+          <textarea id="checkoutAddress" autocomplete="street-address" maxlength="500" rows="3" required></textarea>
+        </label>
+        <label>
+          Payment
+          <select id="checkoutPayment" required>
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="UPI">UPI — admin will confirm payment</option>
+          </select>
+        </label>
+        <button id="placeOrderButton" class="button checkout-button" type="submit">
+          Place Order / Checkout
+        </button>
+        <p id="checkoutMessage" class="muted" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <p id="storeToast" class="store-toast" role="status" aria-live="polite" hidden></p>
   <script type="module" src="./storefront.js"></script>
 </body>
 </html>
